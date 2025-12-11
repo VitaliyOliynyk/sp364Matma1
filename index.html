@@ -31,8 +31,14 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      max-width: 980px;
-      width: 100%;
+      width: calc(100vw - 20px);
+    }
+
+    @media (min-width: 769px) {
+      .wrap {
+        max-width: 980px;
+        width: 100%;
+      }
     }
 
     .card {
