@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ćwiczenia: dodawanie i odejmowanie</title>
+  <style>
+    :root{
+      --bg:#1e1e1e;
+      --panel:#252526;
+      --card:#2d2d30;
+      --accent:#569cd6;
+      --muted:#9da5b4;
+      --success:#16a34a;
+      --danger:#dc2626;
+      --border:#3c3c3c;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    body{ margin:0; padding:40px; background:var(--bg); color:#e5e5e5; display:flex; justify-content:center; }
+    .wrap{ display:grid; grid-template-columns: 1fr; gap:24px; max-width:980px; width:100%; }
+    .card{ background:var(--card); padding:26px; border-radius:14px; border:1px solid var(--border); box-shadow:0 6px 24px rgba(0,0,0,0.4); }
+    h1{margin:0 0 12px 0; font-size:20px; color:var(--accent)}
+    label{font-size:13px; color:var(--muted)}
+    input[type=number]{width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid var(--border); background:#1b1b1c; color:#e5e5e5; font-size:15px}
+    .task{margin:22px 0; font-size:32px; font-weight:700; text-align:center; color:#dcdcdc}
+    .row{margin-bottom:18px}
+    button{width:100%; padding:12px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-size:16px; font-weight:600; cursor:pointer}
+    .result{margin-top:18px; text-align:center; font-size:18px; font-weight:600}
+    .ok{color:var(--success)}
+    .bad{color:var(--danger)}
+    .circle{display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:6px}
+    .hint{margin-top:8px; font-size:13px; color:var(--muted)}
+    .stat-block{margin-bottom:20px}
+    .stat-title{font-size:14px; margin-bottom:6px; color:var(--muted)}
+    .stat-value{font-size:22px; font-weight:700}
+    .bar-wrap{height:14px; background:#1b1b1b; border-radius:999px; overflow:hidden; border:1px solid var(--border)}
+    .bar{height:100%; width:0; background:linear-gradient(90deg,var(--success),var(--danger))}
+    .btn-row{display:flex; gap:12px; margin-top:16px}
+    .btn-half{flex:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Ćwiczenia: dodawanie i odejmowanie</h1>
+
+      <div class="row">
+        <label>Zakres liczbowy (max X):</label>
+        <input type="number" id="range" placeholder="np. 20" min="1" value="40" />
+      </div>
+
+      <div class="task" id="task">—</div>
+
+      <div class="row">
+        <label>Twoja odpowiedź:</label>
+        <input type="number" id="answer" autocomplete="off" />
+        <div class="hint">Naciśnij <strong>spację</strong>, aby zatwierdzić odpowiedź.</div>
+      </div>
+
+      <div class="btn-row">
+        <button id="check" class="btn-half">Sprawdź</button>
+        <button id="next" class="btn-half" style="display:none; background:#16a34a">Następne</button>
+      </div>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:18px">Statystyki</h1>
+      <div class="stat-block">
+        <div class="stat-title">Prawidłowe odpowiedzi</div>
+        <div class="stat-value" id="good">0</div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-title">Błędne odpowiedzi</div>
+        <div class="stat-value" id="bad">0</div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-title">Proporcja poprawnych</div>
+        <div class="bar-wrap"><div class="bar" id="ratioBar"></div></div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-title">Średni czas odpowiedzi (s)</div>
+        <div class="stat-value" id="avgTime">0</div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-title">Najszybsza odpowiedź (s)</div>
+        <div class="stat-value" id="minTime">—</div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-title">Najwolniejsza odpowiedź (s)</div>
+        <div class="stat-value" id="maxTime">—</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rangeEl = document.getElementById('range');
+    const taskEl = document.getElementById('task');
+    const answerEl = document.getElementById('answer');
+    const checkBtn = document.getElementById('check');
+    const nextBtn = document.getElementById('next');
+    const resultEl = document.getElementById('result');
+
+    const goodEl = document.getElementById('good');
+    const badEl = document.getElementById('bad');
+    const ratioBar = document.getElementById('ratioBar');
+    const avgTimeEl = document.getElementById('avgTime');
+    const minTimeEl = document.getElementById('minTime');
+    const maxTimeEl = document.getElementById('maxTime');
+
+    let correct = null;
+    let startTime = null;
+
+    let stats = { good:0, bad:0, times:[] };
+    let awaitingNext = false;
+
+    function updateStats(time, ok){
+      if(ok) stats.good++; else stats.bad++;
+      stats.times.push(time);
+
+      goodEl.textContent = stats.good;
+      badEl.textContent = stats.bad;
+
+      const total = stats.good + stats.bad;
+      const pct = total ? Math.round((stats.good/total)*100) : 0;
+      ratioBar.style.width = pct + '%';
+
+      const avg = stats.times.reduce((a,b)=>a+b,0) / stats.times.length;
+      avgTimeEl.textContent = avg.toFixed(2);
+
+      minTimeEl.textContent = Math.min(...stats.times).toFixed(2);
+      maxTimeEl.textContent = Math.max(...stats.times).toFixed(2);
+    }
+
+    function keepFocus(){ setTimeout(()=>answerEl.focus(), 20); }
+
+    function generate(clearResult = true, doFocus = true){
+      const max = parseInt(rangeEl.value, 10);
+      if(clearResult){ resultEl.textContent = ''; awaitingNext = false; nextBtn.style.display='none'; }
+      if(!max || max < 1){ taskEl.textContent = '—'; return; }
+
+      const a = Math.floor(Math.random()*max)+1;
+      const b = Math.floor(Math.random()*max)+1;
+      const op = Math.random() < 0.5 ? '+' : '-';
+
+      if(op === '+'){
+        if(a + b > max) return generate(clearResult, doFocus);
+        correct = a + b;
+      } else {
+        if(a - b < 0) return generate(clearResult, doFocus);
+        correct = a - b;
+      }
+
+      taskEl.textContent = `${a} ${op} ${b} = ?`;
+      startTime = performance.now();
+      if(doFocus) keepFocus();
+    }
+
+    function checkAnswer(){
+      if(awaitingNext) return;
+
+      const val = parseInt(answerEl.value, 10);
+      const endTime = performance.now();
+      const delta = startTime ? ((endTime - startTime) / 1000) : 0;
+
+      if(!Number.isFinite(val)){
+        resultEl.innerHTML = `<span class='circle' style='background:var(--danger)'></span><span class='bad'>Wpisz liczbę. Prawidłowa odpowiedź: <strong>${correct}</strong></span>`;
+        updateStats(delta, false);
+      } else if(val === correct){
+        resultEl.innerHTML = `<span class='circle' style='background:var(--success)'></span><span class='ok'>Prawidłowo! <strong>${correct}</strong></span>`;
+        updateStats(delta, true);
+      } else {
+        resultEl.innerHTML = `<span class='circle' style='background:var(--danger)'></span><span class='bad'>Nieprawidłowo — prawidłowa odpowiedź: <strong>${correct}</strong></span>`;
+        updateStats(delta, false);
+      }
+
+      awaitingNext = true;
+      nextBtn.style.display='block';
+      keepFocus();
+    }
+
+    checkBtn.addEventListener('click', checkAnswer);
+
+    nextBtn.addEventListener('click', ()=>{
+      resultEl.textContent = '';
+      awaitingNext = false;
+      answerEl.value = '';
+      nextBtn.style.display='none';
+      generate(false, true);
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space' && document.activeElement === answerEl){
+        e.preventDefault();
+        if(awaitingNext){ nextBtn.click(); } else { checkAnswer(); }
+      }
+    });
+
+    answerEl.addEventListener('input', ()=>{
+      if(!awaitingNext){ resultEl.textContent=''; return; }
+      const val = parseInt(answerEl.value, 10);
+      if(Number.isFinite(val) && val === correct){ nextBtn.click(); }
+    });
+
+    rangeEl.addEventListener('input', ()=>{ generate(true, false); });
+
+    generate(true, true);
+  </script>
+</body>
+</html>
