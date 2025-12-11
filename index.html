@@ -1,44 +1,171 @@
 <!doctype html>
 <html lang="pl">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ćwiczenia: dodawanie i odejmowanie</title>
   <style>
-    :root{
-      --bg:#1e1e1e;
-      --panel:#252526;
-      --card:#2d2d30;
-      --accent:#569cd6;
-      --muted:#9da5b4;
-      --success:#16a34a;
-      --danger:#dc2626;
-      --border:#3c3c3c;
+    :root {
+      --bg: #1e1e1e;
+      --panel: #252526;
+      --card: #2d2d30;
+      --accent: #569cd6;
+      --muted: #9da5b4;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #3c3c3c;
       font-family: Consolas, "Courier New", monospace;
     }
-    body{ margin:0; padding:40px; background:var(--bg); color:#e5e5e5; display:flex; justify-content:center; }
-    .wrap{ display:grid; grid-template-columns: 1fr; gap:24px; max-width:980px; width:100%; }
-    .card{ background:var(--card); padding:26px; border-radius:14px; border:1px solid var(--border); box-shadow:0 6px 24px rgba(0,0,0,0.4); }
-    h1{margin:0 0 12px 0; font-size:20px; color:var(--accent)}
-    label{font-size:13px; color:var(--muted)}
-    input[type=number]{width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid var(--border); background:#1b1b1c; color:#e5e5e5; font-size:15px}
-    .task{margin:22px 0; font-size:32px; font-weight:700; text-align:center; color:#dcdcdc}
-    .row{margin-bottom:18px}
-    button{width:100%; padding:12px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-size:16px; font-weight:600; cursor:pointer}
-    .result{margin-top:18px; text-align:center; font-size:18px; font-weight:600}
-    .ok{color:var(--success)}
-    .bad{color:var(--danger)}
-    .circle{display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:6px}
-    .hint{margin-top:8px; font-size:13px; color:var(--muted)}
-    .stat-block{margin-bottom:20px}
-    .stat-title{font-size:14px; margin-bottom:6px; color:var(--muted)}
-    .stat-value{font-size:22px; font-weight:700}
-    .bar-wrap{height:14px; background:#1b1b1b; border-radius:999px; overflow:hidden; border:1px solid var(--border)}
-    .bar{height:100%; width:0; background:linear-gradient(90deg,var(--success),var(--danger))}
-    .btn-row{display:flex; gap:12px; margin-top:16px}
-    .btn-half{flex:1}
+
+    body {
+      margin: 0;
+      padding: 40px;
+      background: var(--bg);
+      color: #e5e5e5;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 980px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 20px;
+      color: var(--accent)
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    input[type=number] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1b1b1c;
+      color: #e5e5e5;
+      font-size: 15px
+    }
+
+    .task {
+      margin: 22px 0;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      color: #dcdcdc
+    }
+
+    .row {
+      margin-bottom: 18px
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .result {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600
+    }
+
+    .ok {
+      color: var(--success)
+    }
+
+    .bad {
+      color: var(--danger)
+    }
+
+    .circle {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-right: 6px
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .stat-block {
+      margin-bottom: 20px
+    }
+
+    .stat-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--muted)
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700
+    }
+
+    .bar-wrap {
+      height: 14px;
+      background: #1b1b1b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border)
+    }
+
+    .bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--success), var(--danger))
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px
+    }
+
+    .btn-half {
+      flex: 1
+    }
+
+    @media (max-width: 768px) {
+      .wrap {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <div class="card">
@@ -79,7 +206,9 @@
 
       <div class="stat-block">
         <div class="stat-title">Proporcja poprawnych</div>
-        <div class="bar-wrap"><div class="bar" id="ratioBar"></div></div>
+        <div class="bar-wrap">
+          <div class="bar" id="ratioBar"></div>
+        </div>
       </div>
 
       <div class="stat-block">
@@ -117,62 +246,62 @@
     let correct = null;
     let startTime = null;
 
-    let stats = { good:0, bad:0, times:[] };
+    let stats = { good: 0, bad: 0, times: [] };
     let awaitingNext = false;
 
-    function updateStats(time, ok){
-      if(ok) stats.good++; else stats.bad++;
+    function updateStats(time, ok) {
+      if (ok) stats.good++; else stats.bad++;
       stats.times.push(time);
 
       goodEl.textContent = stats.good;
       badEl.textContent = stats.bad;
 
       const total = stats.good + stats.bad;
-      const pct = total ? Math.round((stats.good/total)*100) : 0;
+      const pct = total ? Math.round((stats.good / total) * 100) : 0;
       ratioBar.style.width = pct + '%';
 
-      const avg = stats.times.reduce((a,b)=>a+b,0) / stats.times.length;
+      const avg = stats.times.reduce((a, b) => a + b, 0) / stats.times.length;
       avgTimeEl.textContent = avg.toFixed(2);
 
       minTimeEl.textContent = Math.min(...stats.times).toFixed(2);
       maxTimeEl.textContent = Math.max(...stats.times).toFixed(2);
     }
 
-    function keepFocus(){ setTimeout(()=>answerEl.focus(), 20); }
+    function keepFocus() { setTimeout(() => answerEl.focus(), 20); }
 
-    function generate(clearResult = true, doFocus = true){
+    function generate(clearResult = true, doFocus = true) {
       const max = parseInt(rangeEl.value, 10);
-      if(clearResult){ resultEl.textContent = ''; awaitingNext = false; nextBtn.style.display='none'; }
-      if(!max || max < 1){ taskEl.textContent = '—'; return; }
+      if (clearResult) { resultEl.textContent = ''; awaitingNext = false; nextBtn.style.display = 'none'; }
+      if (!max || max < 1) { taskEl.textContent = '—'; return; }
 
-      const a = Math.floor(Math.random()*max)+1;
-      const b = Math.floor(Math.random()*max)+1;
+      const a = Math.floor(Math.random() * max) + 1;
+      const b = Math.floor(Math.random() * max) + 1;
       const op = Math.random() < 0.5 ? '+' : '-';
 
-      if(op === '+'){
-        if(a + b > max) return generate(clearResult, doFocus);
+      if (op === '+') {
+        if (a + b > max) return generate(clearResult, doFocus);
         correct = a + b;
       } else {
-        if(a - b < 0) return generate(clearResult, doFocus);
+        if (a - b < 0) return generate(clearResult, doFocus);
         correct = a - b;
       }
 
       taskEl.textContent = `${a} ${op} ${b} = ?`;
       startTime = performance.now();
-      if(doFocus) keepFocus();
+      if (doFocus) keepFocus();
     }
 
-    function checkAnswer(){
-      if(awaitingNext) return;
+    function checkAnswer() {
+      if (awaitingNext) return;
 
       const val = parseInt(answerEl.value, 10);
       const endTime = performance.now();
       const delta = startTime ? ((endTime - startTime) / 1000) : 0;
 
-      if(!Number.isFinite(val)){
+      if (!Number.isFinite(val)) {
         resultEl.innerHTML = `<span class='circle' style='background:var(--danger)'></span><span class='bad'>Wpisz liczbę. Prawidłowa odpowiedź: <strong>${correct}</strong></span>`;
         updateStats(delta, false);
-      } else if(val === correct){
+      } else if (val === correct) {
         resultEl.innerHTML = `<span class='circle' style='background:var(--success)'></span><span class='ok'>Prawidłowo! <strong>${correct}</strong></span>`;
         updateStats(delta, true);
       } else {
@@ -181,36 +310,43 @@
       }
 
       awaitingNext = true;
-      nextBtn.style.display='block';
+      nextBtn.style.display = 'block';
       keepFocus();
     }
 
     checkBtn.addEventListener('click', checkAnswer);
 
-    nextBtn.addEventListener('click', ()=>{
+    nextBtn.addEventListener('click', () => {
       resultEl.textContent = '';
       awaitingNext = false;
       answerEl.value = '';
-      nextBtn.style.display='none';
+      nextBtn.style.display = 'none';
       generate(false, true);
     });
 
-    document.addEventListener('keydown', (e)=>{
-      if(e.code === 'Space' && document.activeElement === answerEl){
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement === answerEl) {
         e.preventDefault();
-        if(awaitingNext){ nextBtn.click(); } else { checkAnswer(); }
+        if (awaitingNext) { nextBtn.click(); } else { checkAnswer(); }
       }
     });
 
-    answerEl.addEventListener('input', ()=>{
-      if(!awaitingNext){ resultEl.textContent=''; return; }
+    answerEl.addEventListener('input', () => {
+      if (!awaitingNext) { resultEl.textContent = ''; return; }
       const val = parseInt(answerEl.value, 10);
-      if(Number.isFinite(val) && val === correct){ nextBtn.click(); }
+      if (Number.isFinite(val) && val === correct) { nextBtn.click(); }
     });
 
-    rangeEl.addEventListener('input', ()=>{ generate(true, false); });
+    rangeEl.addEventListener('input', () => { generate(true, false); });
+
+    answerEl.addEventListener('focus', () => {
+      setTimeout(() => {
+        answerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    });
 
     generate(true, true);
   </script>
 </body>
+
 </html>
