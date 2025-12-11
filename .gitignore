@@ -1,0 +1,156 @@
+###############################
+# SYSTEM OPERACYJNY
+###############################
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+###############################
+# KATALOGI i PLIKI EDITORÓW
+###############################
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# Visual Studio Code
+.vscode/
+
+###############################
+# GIT
+###############################
+
+# Merge backups
+*.orig
+
+###############################
+# LOGI
+###############################
+*.log
+logs/
+log/
+
+###############################
+# JAVA
+###############################
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+
+# Gradle
+.gradle/
+build/
+!gradle-wrapper.jar
+gradle-app.setting
+
+###############################
+# SPRING / SPRING BOOT
+###############################
+# Pliki properties dla lokalnych devów
+application-local.properties
+application-local.yml
+application-dev.properties
+application-dev.yml
+
+###############################
+# NODE.JS
+###############################
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.pnpm-store/
+dist/
+build/
+
+###############################
+# PYTHON
+###############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+.eggs/
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+
+###############################
+# DOCKER
+###############################
+*.pid
+docker-compose.override.yml
+
+###############################
+# IDE / TOOLING
+###############################
+
+# JetBrains Rider / PHPStorm / WebStorm
+.idea/
+*.shelf
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Sublime
+*.sublime-workspace
+
+###############################
+# BAZY DANYCH / BACKUPY
+###############################
+*.db
+*.sqlite
+*.sql
+*.bak
+*.backup
+
+###############################
+# INNE
+###############################
+*.tmp
+*.swp
+*.swo
+*.cache
